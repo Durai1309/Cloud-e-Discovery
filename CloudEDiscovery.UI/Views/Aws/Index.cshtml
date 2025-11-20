@@ -1,0 +1,77 @@
+﻿@{
+    ViewData["Title"] = "AWS";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Cloud eDiscovery</h2>
+
+    <div class="text-center mb-3">
+        <button id="awsBtn" class="btn btn-primary">AWS</button>
+        <button id="azureBtn" class="btn btn-primary">Azure</button>
+    </div>
+
+    <div id="awsSection" class="card p-4 shadow-sm position-relative">
+        <h4>AWS Configuration</h4>
+
+        <div id="awsSpinnerOverlay" class="overlay-spinner">
+            <div class="text-center">
+                <div class="spinner-border text-light" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mt-2">
+            <div class="col-md-6">
+                <label class="form-label">Access Key</label>
+                <input type="password" id="accessKey" class="form-control" placeholder="Enter AWS Access Key" required autocomplete="off" />
+                <div class="invalid-feedback">Please enter your AWS Access Key.</div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Secret Key</label>
+                <input type="password" id="secretKey" class="form-control" placeholder="Enter AWS Secret Key" required />
+                <div class="invalid-feedback">Please enter your AWS Secret Key.</div>
+            </div>
+        </div>
+
+        <div class="mt-3 d-flex align-items-center gap-2">
+            <button id="getRegionsBtn" class="btn btn-primary">Get Regions</button>
+            <button id="clearBtn" class="btn btn-info" style="display:none;">Clear</button>
+        </div>
+
+        <div class="mt-3" id="regionDropdownContainer" style="display:none;">
+            <label class="form-label">Select Region</label>
+            <select id="regionDropdown" class="form-select">
+                <option value="">-- Select Region --</option>
+            </select>
+        </div>
+
+        <div class="mt-3" id="instanceTableContainer" style="display:none;">
+            <h5>Instances</h5>
+            <table class="table table-bordered">
+                <thead class="table-white">
+                    <tr>
+                        <th>Instance ID</th>
+                        <th>Type</th>
+                        <th>State</th>
+                        <th>Private IP</th>
+                        <th>Public IP</th>
+                        <th>Zone</th>
+                        <th>Platform</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="instanceTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/aws-dashboard.css" />
+}
+
+@section Scripts {
+    <script src="~/js/aws-dashboard.js"></script>
+}

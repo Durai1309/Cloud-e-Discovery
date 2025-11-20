@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Title"] = "Azure";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Cloud eDiscovery</h2>
+
+    <div class="text-center mb-3">
+        <button id="awsBtn" class="btn btn-primary">AWS</button>
+        <button id="azureBtn" class="btn btn-primary">Azure</button>
+    </div>
+
+   
+    <div id="azureSection" class="card p-4 shadow-sm position-relative">
+        <h4>Azure Configuration</h4>
+
+      
+        <div id="azureSpinnerOverlay" class="overlay-spinner">
+            <div class="text-center">
+                <div class="spinner-border text-light" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="row g-3 mt-2">
+            <div class="col-md-6">
+                <label class="form-label">Directory (Tenant) ID</label>
+                <input type="password" id="tenantId" class="form-control" placeholder="Enter Directory (Tenant) ID" required autocomplete="off" />
+                <div class="invalid-feedback">Please enter your Tenant ID.</div>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Subscription ID</label>
+                <input type="password" id="subscriptionId" class="form-control" placeholder="Enter Subscription ID" required autocomplete="off" />
+                <div class="invalid-feedback">Please enter your Subscription ID.</div>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Application (Client) ID</label>
+                <input type="password" id="clientId" class="form-control" placeholder="Enter Application (Client) ID" required autocomplete="off" />
+                <div class="invalid-feedback">Please enter your Client ID.</div>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Client Secret</label>
+                <input type="password" id="clientSecret" class="form-control" placeholder="Enter Client Secret" required />
+                <div class="invalid-feedback">Please enter your Client Secret.</div>
+            </div>
+        </div>
+
+
+        <div class="mt-3 d-flex align-items-center gap-2">
+            <button id="getResourcesBtn" class="btn btn-primary">Get Resources</button>
+            <button id="clearAzureBtn" class="btn btn-info" style="display:none;">Clear</button>
+        </div>
+
+    
+        <div class="mt-3" id="subscriptionDropdownContainer" style="display:none;">
+            <label class="form-label">Select Resource Group</label>
+            <select id="resourceGroupDropdown" class="form-select">
+                <option value="">-- Select Resource Group --</option>
+            </select>
+        </div>
+
+       
+        <div class="mt-3" id="azureInstanceTableContainer" style="display:none;">
+            <h5>Azure Virtual Machines</h5>
+            <table class="table table-bordered">
+                <thead class="table-white">
+                    <tr>
+                        <th>VM Name</th>
+                        <th>Vm Id</th>
+                        <th>Size</th>
+                        <th>Fault Domain</th>
+                        <th>Update Domain</th>
+                        <th>Cpu Cores</th>
+                        <th>Memory Mb</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="azureInstanceTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/aws-dashboard.css" />
+}
+
+@section Scripts {
+    <script src="~/js/azure-dashboard.js"></script>
+}
