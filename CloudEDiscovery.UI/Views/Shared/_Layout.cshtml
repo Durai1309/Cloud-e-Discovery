@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -9,6 +11,8 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/CloudEDiscovery.UI.styles.css" asp-append-version="true" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="csrf-token" content="@(Antiforgery.GetAndStoreTokens(Context).RequestToken)" />
+
 
     @RenderSection("Styles", required: false)
 </head>
@@ -111,8 +115,98 @@
         </div>
     </div>
 
+    <div class="modal fade" id="vmRoleModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
 
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">VM Roles</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <pre id="vmRoleJson" style="white-space: pre-wrap;"></pre>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <div class="modal fade" id="vmExtensionsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">VM Extensions</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <pre id="vmExtensionsJson" style="white-space: pre-wrap;"></pre>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <div class="modal fade" id="storageAccountsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">storage Accounts</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <pre id="storageAccountsJson" style="white-space: pre-wrap;"></pre>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <div class="modal fade" id="sqlBlobModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">SQL Blob Storage</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <pre id="sqlBlobJson" style="white-space: pre-wrap;"></pre>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
     
+
+    <div class="modal fade" id="sqlDbModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">SQL Server Databases</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <pre id="sqlDbJson" style="white-space: pre-wrap;"></pre>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

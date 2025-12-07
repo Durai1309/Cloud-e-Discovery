@@ -2,6 +2,7 @@
 using Renci.SshNet;
 using System.Management.Automation;
 using System.Management.Automation.Runspaces;
+using System.Net.Http;
 using System.Security;
 using System.Security.Cryptography;
 using System.Text;
@@ -14,6 +15,16 @@ namespace AwsRawApi.Controllers
     [Route("api/[controller]")]
     public class Ec2RawController : ControllerBase
     {
+        private readonly ILogger<Ec2RawController> _logger;
+        private readonly HttpClient _httpClient;
+
+        public Ec2RawController(ILogger<Ec2RawController> logger, IHttpClientFactory httpClientFactory)
+        {
+            _logger = logger;
+            _httpClient = httpClientFactory.CreateClient("AwsApi");
+        }
+
+
         [HttpGet("regions-with-vms")]
         public async Task<IActionResult> GetRegionsWithVms([FromQuery] string accessKey, [FromQuery] string secretKey)
         {
@@ -41,8 +52,13 @@ namespace AwsRawApi.Controllers
 
                 return Ok(regionsWithVms);
             }
+            catch (TaskCanceledException ex)
+            {
+                return StatusCode(504, $"Request timed out after 5 minutes: {ex.Message}");
+            }
             catch (Exception ex)
             {
+                _logger.LogError(ex, "Error fetching regions with VMs");
                 return StatusCode(500, new { error = ex.Message });
             }
         }
@@ -58,8 +74,13 @@ namespace AwsRawApi.Controllers
                 var instances = await GetInstancesForRegion(accessKey, secretKey, region);
                 return Ok(new { region, instances, count = instances.Count });
             }
+            catch (TaskCanceledException ex)
+            {
+                return StatusCode(504, $"Request timed out after 5 minutes: {ex.Message}");
+            }
             catch (Exception ex)
             {
+                _logger.LogError(ex, "Error fetching instances for region {Region}", region);
                 return StatusCode(500, new { error = ex.Message, region });
             }
         }
@@ -149,6 +170,10 @@ namespace AwsRawApi.Controllers
                                 }
                             }
                         }
+                    }
+                    catch (TaskCanceledException ex)
+                    {
+                        return StatusCode(504, $"Request timed out after 5 minutes: {ex.Message}");
                     }
                     catch (Exception ex)
                     {
@@ -347,8 +372,13 @@ namespace AwsRawApi.Controllers
                     drives = resultsWin.drives
                 });
             }
+            catch (TaskCanceledException ex)
+            {
+                return StatusCode(504, $"Request timed out after 5 minutes: {ex.Message}");
+            }
             catch (Exception ex)
             {
+                _logger.LogError(ex, "Error fetching system info for {IP}", ip);
                 return StatusCode(500, new { error = ex.Message });
             }
         }

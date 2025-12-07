@@ -1,5 +1,5 @@
 ﻿const mvcBaseUrl = "/Aws/";
-
+const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 function showToast(message) {
     const toastEl = document.getElementById('errorToast');
     const toastBody = document.getElementById('toastMessage');
@@ -48,6 +48,7 @@ $(document).ready(function () {
 });
 
 
+
 $("#getRegionsBtn").click(() => {
     const accessKey = $("#accessKey");
     const secretKey = $("#secretKey");
@@ -67,6 +68,9 @@ $("#getRegionsBtn").click(() => {
         url: mvcBaseUrl + "GetRegions",
         method: "POST",
         contentType: "application/json",
+        headers: {
+            "RequestVerificationToken": csrfToken 
+        },
         data: JSON.stringify({ accessKey: accessKey.val(), secretKey: secretKey.val() }),
         success: function (result) {
             hideSpinner();
@@ -109,6 +113,9 @@ $("#regionDropdown").change(() => {
         url: mvcBaseUrl + "GetInstances",
         method: "POST",
         contentType: "application/json",
+        headers: {
+            "RequestVerificationToken": csrfToken
+        },
         data: JSON.stringify({ accessKey, secretKey, region }),
         success: function (result) {
             hideSpinner();
@@ -181,6 +188,9 @@ $("#fetchSystemInfoBtn").click(function () {
         url: mvcBaseUrl + "GetInstanceInfo",
         method: "POST",
         contentType: "application/json",
+        headers: {
+            "RequestVerificationToken": csrfToken
+        },
         dataType: "json", 
         data: JSON.stringify({ ip, username, password }),
         success: function (result) {
@@ -251,3 +261,6 @@ $(document).ready(function () {
 $(document).ready(() => {
     $("#azureSection").show();
 });
+
+
+
